@@ -1,12 +1,15 @@
 /**
  * Everything that changes between local and production, or that the team still
- * has to decide, in one place. Set the real values as env vars on Vercel.
+ * has to decide, in one place. Set the real values as env vars on Netlify.
  */
 const dev = process.env.NODE_ENV !== "production";
 
 export const config = {
-  /** Where email links point: the live site, https://www.dayworker.co. */
-  siteUrl: process.env.SITE_URL ?? (dev ? "http://localhost:3010" : "https://www.dayworker.co"),
+  /** Blast's own public address, where every email link points (set SITE_URL on Netlify). */
+  siteUrl: process.env.SITE_URL ?? (dev ? "http://localhost:3010" : ""),
+
+  /** The Dayworker web app, where the invitation sends people to sign up. */
+  webUrl: process.env.WEB_URL ?? "https://www.dayworker.co",
 
   /*
    * The Founding Member offer's date (March 2027) lives in the copy
@@ -17,7 +20,7 @@ export const config = {
 
   /**
    * The mail hold. In production nothing is sent, dry runs included, until
-   * SENDING=on is set on Vercel; /blast and the site run normally meanwhile.
+   * SENDING=on is set on Netlify; /blast and the invite pages run normally meanwhile.
    * Local development always sends (to dry-run mailboxes, or for real once a
    * mailbox is live).
    */

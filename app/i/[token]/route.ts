@@ -3,17 +3,16 @@ import { one, q } from "@/lib/db";
 import { ATT, INV, VID, YEAR, advanceStage, recordEvent, signedSendCookie } from "@/lib/track";
 import { token as newToken } from "@/lib/util";
 import { makeTestInvite, readDemoToken } from "@/lib/testInvite";
+import { config } from "@/lib/config";
 
 /**
  * Every link in a campaign email is /i/<send token>. The click is logged,
  * the token is remembered in a signed cookie (so the page view, sign-up and
  * app download that follow are all credited to this send), and the visitor
- * lands on dayworker.co, where their personal invitation pops up.
+ * lands on Blast's own /welcome page, which shows their personal invitation
+ * and sends them on to sign up at dayworker.co.
  *
- * dw_inv is the one cookie the page's script can read: a fresh stamp per
- * click, which tells it to ask /api/invite who's here and to show the
- * invitation once for this click. Ordinary visitors to the site have none of
- * these cookies and are never tracked.
+ * Only people who clicked an email link get these cookies.
  *
  * Corporate mail filters (Proofpoint, Mimecast, Defender) open links before
  * a person does. Those are logged as clicks but flagged; the funnel counts a
@@ -35,8 +34,8 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ toke
      where s.token = $1`,
     [token],
   );
-  const dest = new URL("/", req.url);
-  if (!s) return NextResponse.redirect(dest, 302);
+  const dest = new URL("/welcome", req.url);
+  if (!s) return NextResponse.redirect(config.webUrl, 302);
 
   const ua = req.headers.get("user-agent") ?? "";
   const scanner = !ua || SCANNER.test(ua);

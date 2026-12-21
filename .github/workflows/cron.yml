@@ -1,8 +1,12 @@
-# Free scheduler for the sender. GitHub runs this every 15 minutes (it can
-# drift a few minutes, which only helps the sends look human). Add two repo
-# secrets: SITE_URL (https://www.dayworker.co) and CRON_SECRET, then the repo
+# Free scheduler for the sender. GitHub runs the jobs itself (not through the
+# website, which Netlify cuts off after seconds). Runs every 15 minutes; it can
+# drift a few minutes, which only helps the sends look human.
+#
+# Repo secrets needed: DATABASE_URL, APP_SECRET, SITE_URL (Blast's own address),
+# COMPANY_ADDRESS, and one SMTP_PASS_<NAME> per mailbox. Then the repo
 # variable BLAST_CRON=on. Until that variable is set every run is skipped, so
 # nothing fails and no minutes are used while the mailboxes are being set up.
+# The actual sending is held separately by the SENDING secret (set to "on").
 name: campaign-cron
 on:
   schedule:
@@ -13,12 +17,24 @@ jobs:
   tick:
     if: vars.BLAST_CRON == 'on'
     runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      APP_SECRET: ${{ secrets.APP_SECRET }}
+      SITE_URL: ${{ secrets.SITE_URL }}
+      COMPANY_ADDRESS: ${{ secrets.COMPANY_ADDRESS }}
+      SENDING: ${{ secrets.SENDING }}
+      SMTP_PASS_JOE: ${{ secrets.SMTP_PASS_JOE }}
     steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
       - name: Send + read replies
         if: github.event.schedule != '17 7 * * *'
-        run: |
-          curl -fsS -m 110 -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" "${{ secrets.SITE_URL }}/api/cron/tick"
+        run: npx tsx scripts/cron.ts tick
       - name: Refresh NYC lists
         if: github.event.schedule == '17 7 * * *'
-        run: |
-          curl -fsS -m 290 -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" "${{ secrets.SITE_URL }}/api/cron/sync"
+        run: npx tsx scripts/cron.ts sync
