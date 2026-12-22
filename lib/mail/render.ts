@@ -2,6 +2,8 @@ import { config } from "../config";
 import { shortBusiness, sign } from "../util";
 
 export type Step = {
+  /** Overrides the campaign's design for this one email. */
+  design?: Design;
   delay_days: number;
   subject: string;
   body: string;
@@ -91,7 +93,7 @@ export function renderEmail(opts: {
   const pixel = opts.trackOpens ? `<img src="${config.siteUrl}/api/o/${token}.gif" width="1" height="1" alt="" style="display:block;border:0">` : "";
 
   let html: string | undefined;
-  if (opts.design === "branded") {
+  if ((s.design ?? opts.design) === "branded") {
     html = brandedHtml({ body, signature, footer: { address: config.companyAddress, unsubscribe, es }, invite: vars.invite_link, subject, pixel });
   } else if (opts.trackOpens) {
     const linked = esc(text).replace(/https?:\/\/[^\s<]+/g, (u) => `<a href="${u}">${u}</a>`).replace(/\n/g, "<br>");

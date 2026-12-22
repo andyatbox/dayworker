@@ -40,69 +40,80 @@ export async function sendableCount(filter: Filter) {
 }
 
 /**
- * Starter sequence for NYC contractors. Plain text, short, from a person.
- * The first touch asks for a reply rather than a click — replies build sender
- * reputation, and a link-free first email looks least like a blast.
+ * Starter sequence for NYC contractors. The goal is a click to dayworker.co
+ * (via their personal invite link), not a reply: two short plain-text emails
+ * written like one person to another, then a designed one with big buttons.
+ * Anyone who replies, signs up, taps the app link or unsubscribes drops out.
+ *
+ * The offer: posting jobs and messaging workers is free until March of 2027,
+ * then a small monthly membership. Founding Members get 3 more free months
+ * (through June); posting at least one job during the free period makes the
+ * rest of 2027 free.
  */
 export const STARTER_STEPS: Step[] = [
   {
+    design: "plain",
     delay_days: 0,
     subject: "workers for {{business_name|your next job}}",
     body: `Hi {{first_name|there}},
 
-I'm {{sender_first}} with Dayworker — we built an app where contractors find skilled local workers and message them directly. No staffing agency, no hiring fees.
+I'm {{sender_first}} with Dayworker. Contractors post a job, skilled local workers apply, and you message them directly. No staffing agency, no hiring fees.
 
-I'd like to personally invite {{business_name|you}} to join as a Founding Member. Posting jobs and connecting with workers is free until March of 2027, and Founding Members receive 3 additional free months. I'm only sending this to licensed contractors in the area.
+I'd like to invite {{business_name|you}} to join as a Founding Member. Posting jobs and messaging workers is free until March of 2027, and then it's a small monthly membership. Founding Members get 3 more months free, and if you post at least one job before March, the rest of 2027 is free.
 
-Want me to send over your invite? Just reply "yes".`,
+Your invite (takes about a minute): {{invite_link}}`,
     subject_es: "trabajadores para {{business_name|su próximo trabajo}}",
     body_es: `Hola {{first_name}},
 
-Soy {{sender_first}} de Dayworker. Creamos una app donde los contratistas encuentran trabajadores calificados de su zona y les escriben directamente. Sin agencias, sin comisiones.
+Soy {{sender_first}} de Dayworker. Los contratistas publican un trabajo, trabajadores calificados de la zona se postulan y usted les escribe directamente. Sin agencias, sin comisiones.
 
-Quiero invitar personalmente a {{business_name|su empresa}} a unirse como Miembro Fundador. Publicar trabajos y conectar con trabajadores es gratis hasta marzo de 2027, y los Miembros Fundadores reciben 3 meses gratis adicionales. Solo lo estoy enviando a contratistas con licencia de la zona.
+Quiero invitar a {{business_name|su empresa}} a unirse como Miembro Fundador. Publicar trabajos y escribir a trabajadores es gratis hasta marzo de 2027, y después es una membresía mensual pequeña. Los Miembros Fundadores reciben 3 meses gratis adicionales, y si publica al menos un trabajo antes de marzo, el resto de 2027 es gratis.
 
-¿Le mando su invitación? Responda "sí".`,
+Su invitación (toma como un minuto): {{invite_link}}`,
   },
   {
-    delay_days: 3,
+    design: "plain",
+    delay_days: 4,
     subject: "",
-    body: `{{first_name|Hi}} — here's your invite, in case it's easier to just look:
+    body: `{{first_name|Hi}}, a quick reminder about your Founding Member invite for {{business_name|your company}}:
 
 {{invite_link}}
 
-Post a job, workers near your site apply, you message them and pick. The messenger translates English and Spanish live, so the whole crew can talk.
-
-{{sender_first}}`,
+Free to post jobs and message workers until March. Post one job before then and the rest of 2027 is free.`,
     subject_es: "",
-    body_es: `{{first_name|Hola}}, aquí está su invitación por si prefiere verla directamente:
+    body_es: `{{first_name|Hola}}, un recordatorio de su invitación como Miembro Fundador para {{business_name|su empresa}}:
 
 {{invite_link}}
 
-Publica un trabajo, los trabajadores cerca de su obra se postulan, les escribe y elige. El chat traduce inglés y español en vivo.
-
-{{sender_first}}`,
+Es gratis publicar trabajos y escribir a trabajadores hasta marzo. Publique un trabajo antes de esa fecha y el resto de 2027 es gratis.`,
   },
   {
+    design: "branded",
     delay_days: 5,
-    subject: "",
-    body: `Last note from me. Starting in March of 2027, contractors will need a monthly subscription to message workers on Dayworker. Founding Members who join before then receive 3 additional free months.
+    subject: "Your Dayworker Founding Member invite",
+    body: `{{first_name|Hi}}, last note from me.
 
-If last-minute help or no-shows are ever a headache, this is the fix:
-{{invite_link}}
+Starting in March of 2027, messaging workers on Dayworker is a small monthly membership. Founding Members who join before then get 3 more months free, and posting at least one job before March makes the rest of 2027 free.
 
-If it's not a fit, no worries — I won't follow up again.
+[Claim my Founding Membership]({{invite_link}})
 
-{{sender_first}}`,
-    subject_es: "",
-    body_es: `Última nota de mi parte. A partir de marzo de 2027, los contratistas necesitarán una suscripción mensual para enviar mensajes a trabajadores en Dayworker. Los Miembros Fundadores que se unan antes reciben 3 meses gratis adicionales.
+Rather do it from your phone?
 
-Si alguna vez le falta gente a última hora, esta es la solución:
-{{invite_link}}
+[Get the app]({{app_link}})
 
-Si no le sirve, no hay problema, no le vuelvo a escribir.
+If it's not a fit, no worries. I won't follow up again.`,
+    subject_es: "Su invitación como Miembro Fundador de Dayworker",
+    body_es: `{{first_name|Hola}}, esta es mi última nota.
 
-{{sender_first}}`,
+A partir de marzo de 2027, escribir a trabajadores en Dayworker es una membresía mensual pequeña. Los Miembros Fundadores que se unan antes reciben 3 meses gratis adicionales, y publicar al menos un trabajo antes de marzo hace que el resto de 2027 sea gratis.
+
+[Reclamar mi membresía fundadora]({{invite_link}})
+
+¿Prefiere hacerlo desde el teléfono?
+
+[Descargar la app]({{app_link}})
+
+Si no le sirve, no hay problema. No le vuelvo a escribir.`,
   },
 ];
 
@@ -118,7 +129,7 @@ export const BRANDED_STEPS: Step[] = [
 
 I'm {{sender_first}} with Dayworker, the blue-collar pro network. Contractors use it to find skilled local workers and message them directly. No staffing agency, no hiring fees.
 
-I'd like to personally invite {{business_name|you}} to join as a Founding Member. Posting jobs and connecting with workers is free until March of 2027, and Founding Members receive 3 additional free months.
+I'd like to personally invite {{business_name|you}} to join as a Founding Member. Posting jobs and messaging workers is free until March of 2027, then a small monthly membership. Founding Members receive 3 additional free months, and posting at least one job before March makes the rest of 2027 free.
 
 [Accept invitation at dayworker.co]({{invite_link}})
 
@@ -130,7 +141,7 @@ Rather do it from your phone? Download the app and sign up there.
 
 Soy {{sender_first}} de Dayworker, la red de profesionales de oficio. Los contratistas la usan para encontrar trabajadores calificados de su zona y escribirles directamente. Sin agencias, sin comisiones.
 
-Quiero invitar personalmente a {{business_name|su empresa}} a unirse como Miembro Fundador. Publicar trabajos y conectar con trabajadores es gratis hasta marzo de 2027, y los Miembros Fundadores reciben 3 meses gratis adicionales.
+Quiero invitar personalmente a {{business_name|su empresa}} a unirse como Miembro Fundador. Publicar trabajos y escribir a trabajadores es gratis hasta marzo de 2027, y después es una membresía mensual pequeña. Los Miembros Fundadores reciben 3 meses gratis adicionales, y publicar al menos un trabajo antes de marzo hace que el resto de 2027 sea gratis.
 
 [Aceptar invitación en dayworker.co]({{invite_link}})
 

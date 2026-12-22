@@ -179,7 +179,7 @@ export default async function CampaignPage({ params, searchParams }: { params: P
                 <Card key={`${i}-${lng}`} title={<>Email {i + 1} · {lng.toUpperCase()} {i > 0 && <span className="font-normal normal-case tracking-normal">· {c.steps[i].delay_days} days later</span>}</>}>
                   {lng === "en" && <a href={`/blast/campaigns/${id}/eml?step=${i}`} className="float-right text-xs underline">Open in Mail (.eml)</a>}
                   <p className="text-sm"><span className="text-black/60">From:</span> {previewSender.name} &lt;{previewSender.email}&gt;<br /><span className="text-black/60">Subject:</span> <strong>{r.subject}</strong></p>
-                  {c.design === "branded" && r.html ? (
+                  {(c.steps[i].design ?? c.design) === "branded" && r.html ? (
                     <iframe title={`Email ${i + 1} ${lng}`} srcDoc={r.html} className="mt-3 h-[900px] w-full border-t-2 border-black" />
                   ) : (
                     <pre className="mt-3 whitespace-pre-wrap border-t-2 border-black pt-3 font-sans text-sm leading-relaxed">{r.text}</pre>

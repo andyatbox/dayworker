@@ -6,7 +6,7 @@
  * sections are in siteCopy.ts.
  *
  * The Founding Member offer: connecting with workers is free until March of
- * 2027, then a monthly subscription; Founding Members get 3 extra free months.
+ * 2027, then a monthly subscription; Founding Members get 3 extra free months (through June), and posting at least one job during the free period makes the rest of 2027 free.
  */
 export type Lang = "en" | "es";
 
@@ -50,7 +50,7 @@ export const copy = {
       body: (business: string) =>
         `We're personally inviting ${business || "you"} to join Dayworker, the blue-collar pro network, as a Founding Member.`,
       offer:
-        "Connecting with workers is free until March of 2027. Founding Members receive 3 additional free months, so sign up today!",
+        "Connecting with workers is free until March of 2027. Founding Members receive 3 additional free months, and posting at least one job before March makes the rest of 2027 free. Sign up today!",
       later: "Look around first",
     },
     signup: {
@@ -59,7 +59,7 @@ export const copy = {
       // Only hiring contractors will pay (to message workers); workers never do.
       subContractor: "Takes only a minute. Then log in to the app with this email and password to post jobs.",
       offerContractor:
-        "Post jobs and connect with workers for free until March of 2027. As a Founding Member, you'll receive 3 additional free months.",
+        "Post jobs and connect with workers for free until March of 2027. As a Founding Member, you'll receive 3 additional free months, and posting at least one job before March makes the rest of 2027 free.",
       subWorker:
         "Dayworker is free to workers for life. Signing up takes only a minute. When finished, log in to the app with this email and password, build your profile, and apply to jobs.",
     },
@@ -140,7 +140,7 @@ export const copy = {
       body: (business: string) =>
         `${business ? `Invitamos personalmente a ${business}` : "Le invitamos personalmente"} a unirse a Dayworker, la red profesional de oficios, como Miembro Fundador.`,
       offer:
-        "Conectar con trabajadores es gratis hasta marzo de 2027. Los Miembros Fundadores reciben 3 meses gratis adicionales, ¡así que regístrese hoy!",
+        "Conectar con trabajadores es gratis hasta marzo de 2027. Los Miembros Fundadores reciben 3 meses gratis adicionales, y publicar al menos un trabajo antes de marzo hace que el resto de 2027 sea gratis. ¡Regístrese hoy!",
       later: "Primero quiero ver el sitio",
     },
     signup: {
@@ -148,7 +148,7 @@ export const copy = {
       title: "Únase a Dayworker.",
       subContractor: "Toma solo un minuto. Después entre a la app con este correo y contraseña para publicar trabajos.",
       offerContractor:
-        "Publique trabajos y conecte con trabajadores gratis hasta marzo de 2027. Como Miembro Fundador, recibirá 3 meses gratis adicionales.",
+        "Publique trabajos y conecte con trabajadores gratis hasta marzo de 2027. Como Miembro Fundador, recibirá 3 meses gratis adicionales, y publicar al menos un trabajo antes de marzo hace que el resto de 2027 sea gratis.",
       subWorker:
         "Dayworker es gratis para los trabajadores, de por vida. Registrarse toma solo un minuto. Al terminar, entre a la app con este correo y contraseña, cree su perfil y postúlese a trabajos.",
     },

@@ -20,7 +20,9 @@ export function readCampaignForm(fd: FormData): CampaignDraft {
   for (let i = 0; i < 4; i++) {
     const body = String(fd.get(`body_${i}`) ?? "").trim();
     if (!body) continue;
+    const d = String(fd.get(`design_${i}`) ?? "");
     steps.push({
+      ...(d === "plain" || d === "branded" ? { design: d } : {}),
       delay_days: Number(fd.get(`delay_${i}`) ?? 3) || 0,
       subject: String(fd.get(`subject_${i}`) ?? "").trim(),
       body,
@@ -116,6 +118,14 @@ export default function CampaignForm({
               </div>
             )}
             {i === 0 && <input type="hidden" name="delay_0" value="0" />}
+            <div className="w-64">
+              <label className={label}>Design for this email</label>
+              <select name={`design_${i}`} defaultValue={s?.design ?? ""} className={input}>
+                <option value="">Same as campaign</option>
+                <option value="plain">Plain text</option>
+                <option value="branded">Branded (image + buttons)</option>
+              </select>
+            </div>
           </div>
           <div>
             <label className={label}>Subject (EN){i > 0 && ", blank = reply in thread"}</label>
