@@ -34,6 +34,7 @@ export default async function Dashboard() {
       (select count(distinct coalesce(visitor_id, contact_id::text))::int from events, w where type = 'app_click' and campaign_id is not null and created_at > w.since) as app_clicks,
       (select count(distinct contact_id)::int from events, w where type = 'app_account' and meta->>'via' = 'app' and campaign_id is not null and created_at > w.since) as joined_app,
       (select count(distinct contact_id)::int from events, w where type = 'app_account' and campaign_id is not null and created_at > w.since) as in_app,
+      (select count(distinct contact_id)::int from events, w where type = 'job_posted' and campaign_id is not null and created_at > w.since) as posted,
       (select count(*)::int from sends, w where replied_at > w.since) as replies,
       (select count(*)::int from sends, w where bounced_at > w.since) as bounces,
       (select count(*)::int from events, w where type = 'unsubscribe' and created_at > w.since) as unsubs`);
@@ -117,7 +118,7 @@ export default async function Dashboard() {
         <Stat label="Replies" value={fmt(x.replies)} sub={pct(x.replies, x.reached)} />
         <Stat label="Joined" value={fmt(x.registrations + x.joined_app)} sub={`${fmt(x.registrations)} on page · ${fmt(x.joined_app)} in app`} tone="yellow" />
         <Stat label="Store clicks" value={fmt(x.app_clicks)} sub="tapped download / scanned QR" tone="black" />
-        <Stat label="In the app" value={fmt(x.in_app)} sub="matched app accounts" />
+        <Stat label="In the app" value={fmt(x.in_app)} sub={`matched app accounts · ${fmt(x.posted)} posted a job`} />
         <Stat label="Bounce · unsub" value={`${pct(x.bounces, x.sent)} · ${pct(x.unsubs, x.reached)}`} sub="keep < 2% · < 1%" />
       </div>
 

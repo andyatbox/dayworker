@@ -159,7 +159,7 @@ export async function importCsv(text: string, opts: { mode: ImportMode; source: 
  *
  * Safe to re-import the same export; each contact is credited once.
  */
-async function importAppAccounts(rows: Record<string, string>[], get: (r: Record<string, string>, k: string) => string, source: string) {
+export async function importAppAccounts(rows: Record<string, string>[], get: (r: Record<string, string>, k: string) => string, source: string) {
   const accounts = new Map<string, { email: string; created_at: string | null; role: string | null }>();
   for (const r of rows) {
     const email = normEmail(get(r, "email"));
